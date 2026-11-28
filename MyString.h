@@ -17,6 +17,10 @@ public:
 			length++;
 		}
 		str = new char[length + 1];
+
+		for (int i = 0; i <= length; i++) {
+			str[i] = s[i];
+		}
 	}
 
 	MyString(const MyString& other) {
@@ -27,7 +31,7 @@ public:
 		str = new char[length + 1];
 
 		for (int i = 0; i <= length; i++) {
-			str = other.str;
+			str[i] = other.str[i];
 		}
 	}
 
@@ -44,23 +48,20 @@ public:
 	}
 
 	int length() const {
-		int length = 0;
+		int len = 0;
 
-		while (length != '\0') {
-			length++;
+		while (str[len] != '\0') {
+			len++;
 		}
-		return length;
+		return len;
 	}
 
 	void reverse() {
-		int length = 0;
-		for (int i = 0; i < length; i++) {
+		int len = length();
+		for (int i = 0; i < len / 2; i++) {
 			char temp = str[i];
-			str[i] = str[length - 1];
-			str[length - 1] = temp;
+			str[i] = str[len - 1 - i];
+			str[len - 1 - i] = temp;
 		}
 	}
-
-
 };
-
