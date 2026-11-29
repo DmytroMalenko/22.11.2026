@@ -65,6 +65,60 @@ public:
 		}
 	}
 
+	// HW from 22.11.2026 
+	void erase() {
+		str[0] = '\0';
+	}
+
+	void replace(int pos, int len, const char* new_str) {
+		int oldLen = length();
+
+		if (pos < 0 || pos > oldLen || len < 0) {
+			return;
+		}
+
+		if (len > oldLen - pos) {
+			len = oldLen - pos;
+		}
+
+		int newLen = 0;
+
+		while (new_str[newLen] != '\0') {
+			newLen++;
+		}
+
+		int resultLen = oldLen - len + newLen;
+
+		char* temp = new char[resultLen + 1];
+
+		int j = 0;
+
+		for (int i = 0; i < pos; i++) {
+			temp[j++] = str[i];
+		}
+
+		for (int i = 0; i < newLen; i++) {
+			temp[j++] = new_str[i];
+		}
+
+		for (int i = pos + len; i < oldLen; i++) {
+			temp[j++] = str[i];
+		}
+
+		temp[j] = '\0';
+
+		delete[] str;
+		str = temp;
+	}
+
+	char at(int index) const {
+		return str[index];
+	}
+
+
+
+
+	// Practice from 29.11.2026
 	bool operator==(const MyString& other) const {
 		int i = 0;
 
