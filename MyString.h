@@ -64,4 +64,41 @@ public:
 			str[len - 1 - i] = temp;
 		}
 	}
+
+	bool operator==(const MyString& other) const {
+		int i = 0;
+
+		while (str[i] != '\0' && other.str[i] != '\0') {
+			if (str[i] != other.str[i]) {
+				return false;
+			}
+			i++;
+		}
+
+		return str[i] == other.str[i];
+	}
+
+	bool operator!=(const MyString& other) const {
+		return !(*this == other);
+	}
+
+	int operator<=>(const MyString& other) const {
+		int i = 0;
+
+		while (str[i] != '\0' && other.str[i] != '\0') {
+			if (str[i] < other.str[i]) return -1;
+			if (str[i] > other.str[i]) return 1;
+			i++;
+		}
+
+		if (str[i] == other.str[i]) return 0;
+		if (str[i] < other.str[i]) return -1;
+
+		return 1;
+	}
+
+	char& operator[](int index) {
+		return str[index];
+	}
+
 };
