@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+
 class MyString
 {
 private:
@@ -23,6 +24,7 @@ public:
 		}
 	}
 
+	// 1. КОНСТРУКТОР КОПІЮВАННЯ (у вас вже був)
 	MyString(const MyString& other) {
 		int length = 0;
 		while (other.str[length] != '\0') {
@@ -33,6 +35,31 @@ public:
 		for (int i = 0; i <= length; i++) {
 			str[i] = other.str[i];
 		}
+	}
+
+	// 2. ОПЕРАТОР ПРИСВОЄННЯ КОПІЮВАННЯМ (додано)
+	MyString& operator=(const MyString& other) {
+		// Захист від самоприсвоєння (a = a)
+		if (this == &other) {
+			return *this;
+		}
+
+		// Видаляємо стару пам'ять
+		delete[] str;
+
+		// Рахуємо довжину
+		int length = 0;
+		while (other.str[length] != '\0') {
+			length++;
+		}
+
+		// Виділяємо нову пам'ять і копіюємо
+		str = new char[length + 1];
+		for (int i = 0; i <= length; i++) {
+			str[i] = other.str[i];
+		}
+
+		return *this;
 	}
 
 	~MyString() {
@@ -114,9 +141,6 @@ public:
 	char at(int index) const {
 		return str[index];
 	}
-
-
-
 
 	// Practice from 29.11.2026
 	bool operator==(const MyString& other) const {
