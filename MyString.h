@@ -24,7 +24,6 @@ public:
 		}
 	}
 
-	// 1. КОНСТРУКТОР КОПІЮВАННЯ (у вас вже був)
 	MyString(const MyString& other) {
 		int length = 0;
 		while (other.str[length] != '\0') {
@@ -37,27 +36,41 @@ public:
 		}
 	}
 
-	// 2. ОПЕРАТОР ПРИСВОЄННЯ КОПІЮВАННЯМ (додано)
 	MyString& operator=(const MyString& other) {
-		// Захист від самоприсвоєння (a = a)
 		if (this == &other) {
 			return *this;
 		}
 
-		// Видаляємо стару пам'ять
 		delete[] str;
 
-		// Рахуємо довжину
 		int length = 0;
 		while (other.str[length] != '\0') {
 			length++;
 		}
 
-		// Виділяємо нову пам'ять і копіюємо
 		str = new char[length + 1];
 		for (int i = 0; i <= length; i++) {
 			str[i] = other.str[i];
 		}
+
+		return *this;
+	}
+
+
+	MyString(MyString&& other) noexcept {
+		str = other.str;
+		other.str = nullptr;
+	}
+
+	MyString& operator=(MyString&& other) noexcept {
+		if (this == &other) {
+			return *this;
+		}
+
+		delete[] str;
+
+		str = other.str;
+		other.str = nullptr;
 
 		return *this;
 	}
@@ -67,16 +80,16 @@ public:
 	}
 
 	bool isEmpty() const {
-		return str[0] == '\0';
+		return str == nullptr || str[0] == '\0';
 	}
 
 	const char* c_str() const {
-		return str;
+		return str ? str : "";
 	}
 
 	int length() const {
+		if (!str) return 0;
 		int len = 0;
-
 		while (str[len] != '\0') {
 			len++;
 		}
@@ -94,10 +107,11 @@ public:
 
 	// HW from 22.11.2026 
 	void erase() {
-		str[0] = '\0';
+		if (str) str[0] = '\0';
 	}
 
 	void replace(int pos, int len, const char* new_str) {
+		if (!str) return;
 		int oldLen = length();
 
 		if (pos < 0 || pos > oldLen || len < 0) {
@@ -109,13 +123,11 @@ public:
 		}
 
 		int newLen = 0;
-
 		while (new_str[newLen] != '\0') {
 			newLen++;
 		}
 
 		int resultLen = oldLen - len + newLen;
-
 		char* temp = new char[resultLen + 1];
 
 		int j = 0;
@@ -178,5 +190,4 @@ public:
 	char& operator[](int index) {
 		return str[index];
 	}
-
 };

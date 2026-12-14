@@ -1,5 +1,7 @@
 #include <iostream>
+#include <utility> 
 #include "MyString.h"
+
 using namespace std;
 
 int main()
@@ -32,13 +34,27 @@ int main()
     cout << "s6.at(3): " << s6.at(3) << endl;
     cout << "s6.at(5): " << s6.at(5) << endl;
 
-    cout << "\n--- Testing Deep Copy ---" << endl;
+    cout << "\nTesting Deep Copy" << endl;
 
-    s3 = s1; 
+    s3 = s1;
     cout << "s3 (after s3 = s1): " << s3.c_str() << endl;
 
     s2 = s1;
     cout << "s2 (after s2 = s1): " << s2.c_str() << endl;
+
+    cout << "\nTesting Move Semantics" << endl;
+
+    MyString s7("MoveMe");
+    MyString s8(std::move(s7)); 
+
+    cout << "s8 (after move from s7): " << s8.c_str() << endl;
+    cout << "s7 (after move, should be empty): [" << s7.c_str() << "]" << endl;
+
+    MyString s9("Target");
+    s9 = std::move(s8); 
+
+    cout << "s9 (after move assignment from s8): " << s9.c_str() << endl;
+    cout << "s8 (after move assignment, should be empty): [" << s8.c_str() << "]" << endl;
 
     return 0;
 }
